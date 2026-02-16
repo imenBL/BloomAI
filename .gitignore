@@ -1,3 +1,2 @@
-Bloom_IA/Lib/site-packages/tensorflow/python/_pywrap_tensorflow_common.dll
-# Ignore large DLL files
+Bloom_IA/Lib/
 *.dll

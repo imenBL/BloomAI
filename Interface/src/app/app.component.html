@@ -1,0 +1,218 @@
+<div class="app-container">
+  <!-- HOME SCREEN -->
+  <div *ngIf="currentScreen === 'home'" class="screen home-screen">
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+      <button 
+        [class.active]="currentLanguage === 'fr'"
+        (click)="toggleLanguage('fr')"
+        class="lang-btn">
+        🇫🇷 FR
+      </button>
+      <button 
+        [class.active]="currentLanguage === 'en'"
+        (click)="toggleLanguage('en')"
+        class="lang-btn">
+        🇬🇧 EN
+      </button>
+      <button 
+        [class.active]="currentLanguage === 'ar'"
+        (click)="toggleLanguage('ar')"
+        class="lang-btn">
+        🇹🇳 AR
+      </button>
+    </div>
+
+    <!-- Main Title -->
+    <h1 class="main-title">
+      {{ getText('title') }}
+    </h1>
+
+    <!-- Decorative Elements -->
+    <div class="home-decorations">
+      <div class="sun">☀️</div>
+      <div class="cloud">☁️</div>
+      <div class="bee">🐝</div>
+      <div class="butterfly">🦋</div>
+      <div class="flower-decoration">🌻</div>
+      
+      <!-- Additional Bees -->
+      <div class="bee-extra bee-extra-1">🐝</div>
+      <div class="bee-extra bee-extra-2">🐝</div>
+      <div class="bee-extra bee-extra-3">🐝</div>
+      
+      <!-- Additional Flowers -->
+      <div class="flower-extra flower-extra-1">🌼</div>
+      <div class="flower-extra flower-extra-2">🌺</div>
+      <div class="flower-extra flower-extra-3">🌷</div>
+      <div class="flower-extra flower-extra-4">🌹</div>
+      
+      <!-- Additional Butterflies -->
+      <div class="butterfly-extra butterfly-extra-1">🦋</div>
+      <div class="butterfly-extra butterfly-extra-2">🦋</div>
+      
+      <!-- Mascot Bee (Subtle) -->
+      <!-- <img src="assets/images/bee-mascot.png," alt="Bee Mascot" class="bee-mascot"> -->
+      
+      <!-- Sparkles -->
+      <div class="home-sparkles">
+        <span class="home-sparkle" *ngFor="let i of [1,2,3,4,5,6]">✨</span>
+      </div>
+    </div>
+
+    <!-- Upload Button -->
+    <div class="upload-container">
+      <label class="upload-btn">
+        {{ getText('uploadBtn') }}
+        <input 
+          type="file" 
+          accept="image/*"
+          (change)="onImageUpload($event)"
+          hidden>
+      </label>
+    </div>
+
+    <!-- Grass decoration at bottom -->
+    <div class="grass">🌿 🌿 🌿</div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div *ngIf="currentScreen === 'result'" class="screen result-screen">
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+      <button 
+        [class.active]="currentLanguage === 'fr'"
+        (click)="toggleLanguage('fr')"
+        class="lang-btn">
+        🇫🇷 FR
+      </button>
+      <button 
+        [class.active]="currentLanguage === 'en'"
+        (click)="toggleLanguage('en')"
+        class="lang-btn">
+        🇬🇧 EN
+      </button>
+      <button 
+        [class.active]="currentLanguage === 'ar'"
+        (click)="toggleLanguage('ar')"
+        class="lang-btn">
+        🇹🇳 AR
+      </button>
+    </div>
+
+    <!-- Loading spinner -->
+    <div *ngIf="isLoading" class="loading">
+      <div class="spinner"></div>
+      <p>{{ getText('loading') }}</p>
+    </div>
+
+    <!-- Result content -->
+    <div *ngIf="!isLoading && predictedFlower" class="result-content">
+      <!-- Decorative Elements -->
+      <div class="result-decorations">
+        <div class="floating-bee bee-1">🐝</div>
+        <div class="floating-bee bee-2">🐝</div>
+        <div class="floating-bee bee-3">🐝</div>
+        <div class="floating-flower flower-1">🌼</div>
+        <div class="floating-flower flower-2">🌻</div>
+        <div class="floating-flower flower-3">🌺</div>
+        <div class="floating-flower flower-4">🌷</div>
+        <div class="floating-butterfly butterfly-1">🦋</div>
+        <div class="floating-butterfly butterfly-2">🦋</div>
+      </div>
+
+      <!-- Uploaded Image -->
+      <div class="image-container">
+        <img [src]="uploadedImage" alt="Uploaded flower" class="uploaded-image">
+      </div>
+
+      <!-- Flower Name and Emoji -->
+      <div class="flower-result">
+        <span class="flower-cartoon-left">🌸</span>
+        <span class="flower-cartoon">{{ predictedFlower.emoji }}</span>
+        <h2 class="flower-name">{{ predictedFlower.name }}</h2>
+        <span class="flower-cartoon-right">🌸</span>
+      </div>
+
+      <!-- Confetti Sparkles -->
+      <div class="sparkles">
+        <span class="sparkle" *ngFor="let i of [1,2,3,4,5,6,7,8]">✨</span>
+      </div>
+
+      <!-- Flower Description -->
+      <div class="description-box">
+        <div class="description-flowers">
+          <span class="desc-flower">🌹</span>
+          <span class="desc-flower">🌼</span>
+          <span class="desc-flower">🌻</span>
+        </div>
+        <p class="description-text">
+          {{ predictedFlower.descriptions[currentLanguage] }}
+        </p>
+        <div class="description-flowers">
+          <span class="desc-flower">🌷</span>
+          <span class="desc-flower">🌺</span>
+          <span class="desc-flower">🌸</span>
+        </div>
+      </div>
+
+      <!-- Sign Language Video -->
+      <div class="video-container">
+        <h3>{{ getText('signLanguage') }}</h3>
+        <video 
+          controls 
+          class="sign-language-video"
+          [src]="getVideoSource()">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button 
+          (click)="speakDescription()"
+          class="btn btn-speak">
+          🔊 {{ getText('textToSpeech') }}
+        </button>
+        <button 
+          (click)="newSearch()"
+          class="btn btn-new-search">
+          🔄 {{ getText('newSearch') }}
+        </button>
+        <button 
+          (click)="goToThankYou()"
+          class="btn btn-quit">
+          👋 {{ getText('quit') }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- THANK YOU SCREEN -->
+  <div *ngIf="currentScreen === 'thank-you'" class="screen thank-you-screen">
+    <div class="thank-you-content">
+      <h1 class="thank-you-title">{{ getText('thankYou') }}</h1>
+      
+      <!-- Waving flower -->
+      <div class="waving-flower">
+        <span class="flower-wave">👋 🌸 👋</span>
+      </div>
+
+      <!-- Decorations -->
+      <div class="thank-you-decorations">
+        <span class="deco-item">🌼</span>
+        <span class="deco-item">🌻</span>
+        <span class="deco-item">🌹</span>
+        <span class="deco-item">🌺</span>
+        <span class="deco-item">🌷</span>
+      </div>
+
+      <!-- Home button -->
+      <button 
+        (click)="newSearch()"
+        class="btn btn-home">
+        🏠 {{ getText('uploadBtn') }}
+      </button>
+    </div>
+  </div>
+</div>

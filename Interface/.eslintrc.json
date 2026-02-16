@@ -1,0 +1,39 @@
+{
+  "extends": "@angular/eslint",
+  "ignorePatterns": ["projects/**/*"],
+  "overrides": [
+    {
+      "files": ["*.ts"],
+      "parserOptions": {
+        "project": ["tsconfig.json"]
+      },
+      "extends": [
+        "plugin:@angular/recommended",
+        "plugin:@angular/template/process-inline-templates"
+      ],
+      "rules": {
+        "@angular/directive-selector": [
+          "error",
+          {
+            "type": "attribute",
+            "prefix": "app",
+            "style": "camelCase"
+          }
+        ],
+        "@angular/component-selector": [
+          "error",
+          {
+            "type": "element",
+            "prefix": "app",
+            "style": "kebab-case"
+          }
+        ]
+      }
+    },
+    {
+      "files": ["*.html"],
+      "extends": ["plugin:@angular/template/recommended", "plugin:@angular/template/accessibility"],
+      "rules": {}
+    }
+  ]
+}
